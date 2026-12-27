@@ -27,7 +27,7 @@ A lightweight Windows desktop widget: it doesn't automate games or anything else
 | :---: | :---: |
 | <img src="docs/screenshots/05-ledger.png" width="560" alt="Ledger window"> | <img src="docs/screenshots/06-tray-menu.png" width="210" alt="Tray menu"> |
 
-*(The app UI is currently in Chinese.)*
+*(Screenshots are from an English UI build; the source code in this repository currently ships a Chinese UI.)*
 
 ---
 
@@ -71,8 +71,8 @@ A lightweight Windows desktop widget: it doesn't automate games or anything else
   - Date navigation: `◀` / `▶` previous/next day, `Today`, and a date picker.
   - Searchable task filter: type a keyword to filter, the dropdown is sorted by usage count (most used first), and double-clicking any row filters to that task name.
   - **Start month** + month dropdown: view everything from the 1st of the chosen month through today.
-  - Columns: `Task`, `Started`, `Completed`, `Time spent`; a `Total N entries` count reflects the current filter.
-  - **Export text**: exports the current filtered result as a `.txt` file (UTF-8 with BOM, tab-separated — paste straight into Notepad or Excel). Defaults to the current day; the first line is a title and the last line is `Total N entries`. File names look like `记账本_2026-12-27.txt` or `记账本_2026-11起.txt`.
+  - Columns: `Task`, `Started`, `Completed`, `Time spent`; an `N entries` count reflects the current filter.
+  - **Export text**: exports the current filtered result as a `.txt` file (UTF-8 with BOM, tab-separated — paste straight into Notepad or Excel). Defaults to the current day; the first line is a title and the last line is `N entries`. File names look like `ledger_2026-12-27.txt` or `ledger_from_2026-11.txt`.
 - The ledger window only views, filters, and exports — it never touches tasks in the floating bar; ledger entries are append-only (they remain even after a task is deleted).
 
 ### 4. Tray & Background Behavior

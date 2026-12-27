@@ -27,6 +27,8 @@
 | :---: | :---: |
 | <img src="docs/screenshots/05-ledger.png" width="560" alt="记账本"> | <img src="docs/screenshots/06-tray-menu.png" width="210" alt="托盘菜单"> |
 
+*（展示图为英文版界面；本仓库源码当前为中文界面。）*
+
 ---
 
 ## 功能说明
