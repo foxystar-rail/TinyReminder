@@ -1,0 +1,34 @@
+# Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.exe
+*.dll
+*.pdb
+*.cache
+*.zip
+
+# IDE / editor
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+
+# OS / logs
+*.log
+.DS_Store
+Thumbs.db
+
+# Runtime data (normally in %LOCALAPPDATA%\TinyReminder)
+tasks.json
+settings.json
+ledger.json
+error.log
+background*.png
+background*.jpg
+background*.jpeg

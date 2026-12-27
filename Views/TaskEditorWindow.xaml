@@ -1,0 +1,70 @@
+<Window x:Class="TinyReminder.Views.TaskEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="添加任务" Width="430" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Background="#F8FAFC" Icon="/Assets/app.ico">
+    <StackPanel Margin="18,16,18,16">
+        <TextBlock Text="任务名称" FontSize="12" Foreground="{StaticResource Ink}" Margin="0,0,0,5"/>
+        <TextBox x:Name="NameBox" Height="32" Padding="8,6" FontSize="12" BorderBrush="#CBD5E1"/>
+
+        <TextBlock Text="提醒时间（两种输入自动补全）" FontSize="12" Foreground="{StaticResource Ink}" Margin="0,14,0,6"/>
+
+        <Border Background="White" BorderBrush="#DCE4EF" BorderThickness="1" CornerRadius="8" Padding="10">
+            <StackPanel>
+                <TextBlock Text="目标时间" FontSize="11" Foreground="{StaticResource InkMuted}" Margin="0,0,0,4"/>
+                <TextBox x:Name="TargetBox" Height="30" Padding="7,5" FontSize="12" BorderBrush="#CBD5E1"
+                         ToolTip="20:00 / 2026-12-27 20:00 / 明天 08:30"/>
+                <TextBlock Text="例如：20:00、2026-12-27 20:00、明天 08:30" FontSize="10" Foreground="#8A94A3" Margin="0,3,0,8"/>
+
+                <TextBlock Text="倒计时时长" FontSize="11" Foreground="{StaticResource InkMuted}" Margin="0,0,0,4"/>
+                <TextBox x:Name="DurationBox" Height="30" Padding="7,5" FontSize="12" BorderBrush="#CBD5E1"
+                         ToolTip="30m / 2h / 1天 / 1小时30分钟 / 纯数字为分钟"/>
+                <TextBlock Text="例如：30m、2h、1天、1小时30分钟，或直接输入分钟数 30" FontSize="10" Foreground="#8A94A3" Margin="0,3,0,0"/>
+
+                <Border x:Name="NoticePanel" Background="#FEF3C7" CornerRadius="6" Padding="7,5" Margin="0,8,0,0" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="NoticeText" Grid.Column="0" Text="" FontSize="10.5" Foreground="#92400E" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                        <Button x:Name="RollbackButton" Grid.Column="1" Content="改回今天" Style="{StaticResource MiniButton}"
+                                FontSize="10" Padding="5,2" Margin="6,0,0,0" Visibility="Collapsed" Click="RollbackButton_Click"/>
+                    </Grid>
+                </Border>
+
+                <Border Background="#F1F5F9" CornerRadius="6" Padding="7,5" Margin="0,7,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="PreviewTarget" Text="对应目标时间：—" FontSize="11" Foreground="{StaticResource Ink}"/>
+                        <TextBlock x:Name="PreviewRemaining" Text="对应剩余倒计时：—" FontSize="11" Foreground="{StaticResource Ink}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Text="重复规则" FontSize="12" Foreground="{StaticResource Ink}" Margin="0,14,0,5"/>
+        <ComboBox x:Name="RepeatCombo" Height="30" SelectedIndex="0">
+            <ComboBoxItem Content="单次"/>
+            <ComboBoxItem Content="每天"/>
+            <ComboBoxItem Content="每周"/>
+            <ComboBoxItem Content="自定义周期"/>
+        </ComboBox>
+        <StackPanel x:Name="CustomRepeatPanel" Orientation="Horizontal" Margin="0,6,0,0" Visibility="Collapsed">
+            <TextBlock Text="每隔" FontSize="11" Foreground="{StaticResource InkMuted}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="RepeatMinutesBox" Width="80" Height="26" Padding="5,3" FontSize="11" Text="60" BorderBrush="#CBD5E1"/>
+            <TextBlock Text="分钟重复一次" FontSize="11" Foreground="{StaticResource InkMuted}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+        </StackPanel>
+
+        <TextBlock Text="提醒方式" FontSize="12" Foreground="{StaticResource Ink}" Margin="0,14,0,6"/>
+        <StackPanel Orientation="Horizontal">
+            <CheckBox x:Name="PopupCheck" Content="提醒弹窗" IsChecked="True" FontSize="11" Foreground="{StaticResource Ink}" Margin="0,0,16,0"/>
+            <CheckBox x:Name="SoundCheck" Content="提示音" IsChecked="True" FontSize="11" Foreground="{StaticResource Ink}" Margin="0,0,16,0"/>
+            <CheckBox x:Name="NotifyCheck" Content="系统通知" IsChecked="True" FontSize="11" Foreground="{StaticResource Ink}"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="取消" Style="{StaticResource MiniButton}" Padding="14,6" Click="Cancel_Click"/>
+            <Button Content="保存任务" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
