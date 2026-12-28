@@ -9,7 +9,7 @@
 ![WPF](https://img.shields.io/badge/UI-WPF-0C54C2)
 ![status](https://img.shields.io/badge/status-active-success)
 
-A lightweight Windows desktop widget: it doesn't automate games or anything else — it just **puts your countdown front and center on the desktop** and logs a ledger entry when you hit **Mark Done**.
+A lightweight Windows desktop widget: **puts your countdown front and center on the desktop**, pops up a reminder when the countdown finishes, and logs a ledger entry when you hit **Mark Done**.
 
 ---
 
@@ -150,5 +150,5 @@ TinyReminder/
 
 ## Notes
 
-- This is a personal, lightweight desktop reminder tool; it does not include any game automation features.
+- This is a personal, lightweight desktop widget focused on countdowns, due reminders, and a completion ledger.
 - Only source builds are provided for now; prebuilt executables may be published to Releases in the future.
